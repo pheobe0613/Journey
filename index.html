@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>奧捷10日行程</title>
+<meta name="claude:search" content="2027年1月底奧地利、捷克10天團的手機版行程表。逐日列出景點、餐食和住宿，自理餐和購物時段附推薦餐廳、伴手禮和退稅提醒。冬季湖光藍白配色，頂部有路線地圖，像旅行社行前手冊。另有可勾選的冬季行李清單、附價格的伴手禮清單，以及歐元、捷克克朗對台幣的匯率換算計算機，底部用膠囊型圖示分頁切換。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e4a5c'/%3E%3Cpath d='M0 48 L14 36 L24 44 L36 30 L48 42 L64 32 V64 H0Z' fill='%23164f60'/%3E%3Cpath d='M0 56 L12 48 L22 54 L34 46 L46 54 L64 48 V64 H0Z' fill='%23e9f3f6'/%3E%3Cpath d='M14 22 L30 14 L48 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-dasharray='3 5'/%3E%3Ccircle cx='14' cy='22' r='4' fill='%23fff'/%3E%3Ccircle cx='48' cy='24' r='8' fill='%23ff5a6e' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 實用、溫暖的行前手冊，手機單手翻閱
+   IDEA: 領隊發的冬季行程小冊子，每天一頁
+   PICTURE: 頂部路線地圖，十個停靠點連成一圈
+   COLOUR and TYPE: 冬湖深藍為底色、雪白紙面、奧捷國旗紅做「自理」標記；Noto Serif TC 標題 + Noto Sans TC 內文
+   LAYOUT: 單欄，可橫向捲動的日期列置頂，日卡依序排下 */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f9,#0c1a20);--card:light-dark(#fff,#13252d);--ink:light-dark(#13232b,#e6eef1);--mute:light-dark(#566870,#97aab2);--lake:light-dark(#0e4a5c,#7cc3d6);--deep:#0e4a5c;--red:light-dark(#c8102e,#ff6b7d);--redbg:light-dark(#fdeef0,#3a1a20);--line:light-dark(#dfe6e9,#24393f);--tint:light-dark(#e7f1f4,#173039)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Noto Serif TC",serif;line-height:1.15;text-wrap:balance;margin:0}
+a{color:var(--lake)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--deep);color:#eef6f8;padding:22px 0 0}
+.hero h1{font-size:clamp(28px,7vw,40px)}
+.ttlrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ttlrow h1{white-space:nowrap;font-size:clamp(22px,6.4vw,40px)}
+.hclk{display:flex;align-items:center;gap:6px;flex:none;background:#ffffff1a;border-radius:14px;padding:6px 9px}
+@media(max-width:380px){.hclk small{font-size:10px}}
+.hclk b{font-family:"Noto Serif TC",serif;font-size:clamp(20px,5.6vw,32px);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.hclk small{font-size:11px;line-height:1.3;color:#b9d6de}
+.hero p{margin:6px 0 0;color:#b9d6de;font-size:15px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:14px;color:#d6e8ed}
+.facts b{color:#fff}
+.map circle[data-k]{transition:opacity .3s}
+.ring{fill:none;stroke:#ff5a6e;stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(2.8);opacity:0}}
+.map{display:block;width:100%;height:auto;margin-top:8px}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="ttlrow"><h1>奧捷10日 冬之旅</h1><div class="hclk"><b id="hclk"></b><small>旅遊地時間<br>慢台灣 7 小時</small></div></div>
+    <div class="facts"><span><b>1/27（三）→ 2/5（五）</b></span><span id="hcount"></span></div>
+    <svg class="map" viewBox="0 0 440 290" role="img" aria-label="路線圖：維也納出發，經林茨、國王湖、哈爾斯塔特、庫倫洛夫、布拉格、布爾諾，回到維也納">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e4a5c"/><stop offset="1" stop-color="#0a3644"/></linearGradient></defs>
+      <rect width="440" height="290" fill="url(#g)"/>
+      <path d="M0 250 L40 205 L70 228 L105 190 L140 222 L175 200 L215 232 L250 214 L290 240 L330 222 L380 246 L440 226 L440 290 L0 290Z" fill="#164f60"/>
+      <path d="M0 266 L30 240 L62 258 L96 232 L130 260 L170 244 L210 266 L440 266 L440 290 L0 290Z" fill="#e9f3f6" opacity=".9"/>
+      <text x="230" y="70" fill="#7fb3c2" font-size="14" letter-spacing="2">捷 克</text>
+      <text x="300" y="175" fill="#7fb3c2" font-size="14" letter-spacing="2">奧地利</text>
+      <text x="14" y="215" fill="#7fb3c2" font-size="12">德國</text>
+      <path d="M363 203 L268 201 L174 194 L55 250 L60 232 L174 194 L115 248 L190 135 L176 149 L185 35 L385 114 L363 203 L405 220" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 5" opacity=".75"/>
+      <g id="rings"></g>
+      <g fill="#fff" font-size="12" font-family="Noto Sans TC,sans-serif">
+        <circle data-k="vie" cx="363" cy="203" r="4"/><text data-t="vie" x="330" y="195">維也納</text>
+        <circle data-k="melk" cx="268" cy="201" r="4"/><text data-t="melk" x="252" y="218">梅爾克</text>
+        <circle data-k="linz" cx="174" cy="194" r="4"/><text data-t="linz" x="186" y="208">林茨</text>
+        <circle data-k="kon" cx="55" cy="250" r="4"/><text data-t="kon" x="16" y="270" fill="#0e4a5c">國王湖</text>
+        <circle data-k="sal" cx="60" cy="232" r="4"/><text data-t="sal" x="66" y="228">薩爾茲堡</text>
+        <circle data-k="hal" cx="115" cy="248" r="4"/><text data-t="hal" x="100" y="272" fill="#0e4a5c">哈爾斯塔特</text>
+        <circle data-k="bud" cx="190" cy="135" r="4"/><text data-t="bud" x="198" y="134">百威</text>
+        <circle data-k="kru" cx="176" cy="149" r="4"/><text data-t="kru" x="106" y="158">庫倫洛夫</text>
+        <circle data-k="pra" cx="185" cy="35" r="4"/><text data-t="pra" x="196" y="40">布拉格</text>
+        <circle data-k="brno" cx="385" cy="114" r="4"/><text data-t="brno" x="352" y="104">布爾諾</text>
+        <circle data-k="out" cx="405" cy="220" r="4"/><text data-t="out" x="376" y="240">Outlet</text>
+      </g>
+    </svg>
+  </div>
+</header>
+<style>
+.pane[hidden]{display:none}
+</style>
+
+<style>
+.count{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:16px 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.count b{font-family:"Noto Serif TC",serif;font-size:clamp(34px,10vw,44px);color:var(--lake);line-height:1}
+.count span{color:var(--mute);font-size:15px}
+.hd{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:12px 0;overflow:hidden}
+.hd.today{border:2px solid var(--red)}
+.hd button.top{display:flex;gap:12px;align-items:center;width:100%;padding:12px 16px;border:0;background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer;min-height:44px}
+.hd .dn{font-size:28px;width:34px;flex:none}
+.hd .ttl{font-weight:700;font-size:16px;line-height:1.3}
+.hd .dt{font-size:13px;color:var(--mute)}
+.hd .go{margin-left:auto;color:var(--mute);font-size:20px;flex:none}
+.slf{display:inline-block;font-size:12px;padding:0 7px;border-radius:9px;background:var(--redbg);color:var(--red);margin-left:6px;white-space:nowrap;font-weight:500}
+.row{display:flex;gap:10px;padding:8px 16px 10px;border-top:1px solid var(--line);align-items:flex-start}
+.row>em{font-style:normal;font-size:13px;color:var(--mute);width:3.2em;flex:none;padding-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:2px 10px 2px 3px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:14px "Noto Sans TC",sans-serif;cursor:pointer}
+.chip svg{width:30px;height:30px;border-radius:50%;background:#e3edf0}
+.chip.on{border-color:var(--red)}
+.shopl{margin:0;padding-left:16px;font-size:14px}
+.shopl li{margin:3px 0}
+.wx{background:linear-gradient(160deg,#0e4a5c,#13667d);color:#eef6f8;border-radius:16px;padding:14px 16px;margin:12px 0 14px}
+.wxh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.wx h3{margin:0;font-size:17px}
+.lt{font-size:14px;color:#cfe4ea}.lt b{font-size:22px;color:#fff;margin:0 4px;font-variant-numeric:tabular-nums}.lt small{display:block;text-align:right;font-size:12px}
+.wxb{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 14px;margin:6px 0;border-radius:12px;background:#ffffff1f;color:#fff;text-decoration:none}
+.wxb:focus-visible{outline:2px solid #fff}
+.wxc{font-weight:700;font-size:16px}.wxs{margin-left:auto;font-size:13px;color:#cfe4ea}
+.clk{display:flex;align-items:center;gap:14px;margin:6px 0 4px}
+.clk b{font-family:"Noto Serif TC",serif;font-size:clamp(44px,13vw,60px);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.clk span{font-size:14px;color:#cfe4ea;line-height:1.4}
+.tw{font-size:14px;color:#cfe4ea;padding-top:8px;border-top:1px solid #ffffff33}
+.wxl{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:8px;font-size:13px;color:#b9d6de}
+.wxl a{color:#fff;min-height:36px;display:inline-flex;align-items:center;padding:0 10px;border-radius:18px;background:#ffffff1f;text-decoration:none}
+.wxn{margin:6px 0 0;font-size:12px;color:#b9d6de}
+.pick{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.pick button{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:52px;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:13px/1.2 "Noto Sans TC",sans-serif;cursor:pointer}
+.pick button small{color:var(--mute);font-size:11px}
+.pick button.tdy{border:2px solid var(--red)}
+.pick button.on{background:var(--lake);color:var(--bg);border-color:var(--lake)}
+.pick button.on small{color:var(--bg)}
+.lbl{margin:4px 0 -4px;font-size:14px;font-weight:700;color:var(--red)}
+.back{border:0;background:none;color:var(--lake);font:700 14px "Noto Sans TC",sans-serif;text-decoration:underline;cursor:pointer;min-height:32px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin:4px 0 8px}
+</style>
+<div class="pane wrap" id="p-home">
+  <div id="homeList"></div>
+</div>
+
+<div class="pane" id="p-trip" hidden>
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;padding:8px 16px;max-width:720px;margin:0 auto;scrollbar-width:none}
+.nav a{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:52px;min-height:44px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:13px;line-height:1.2;background:var(--card);border:1px solid var(--line)}
+.nav a small{color:var(--mute);font-size:11px}
+.nav a.has{border-color:var(--red)}
+.nav a.on{background:var(--lake);color:var(--bg);border-color:var(--lake)}
+.nav a.on small{color:var(--bg)}
+</style>
+<nav class="nav" aria-label="日期"><div class="scroll" id="nav"></div></nav>
+
+<style>
+.legend{font-size:13px;color:var(--mute);margin:14px 0 4px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:4px;vertical-align:-1px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:14px 0;overflow:hidden}
+.dh{display:flex;gap:12px;align-items:baseline;padding:14px 16px 6px}
+.dn{font-family:"Noto Serif TC",serif;font-size:32px;color:var(--lake);line-height:1}
+.dh h2{font-size:19px}
+.dh .dt{font-size:13px;color:var(--mute)}
+.route{padding:0 16px 10px;font-size:15px}
+.meals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.meal{padding:8px 10px;font-size:13px;border-right:1px solid var(--line)}
+.meal:last-child{border-right:0}
+.meal span{display:block;color:var(--mute);font-size:12px}
+.meal.self{background:var(--redbg);color:var(--red);font-weight:700}
+.hotel{padding:8px 16px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+.rec{border-top:2px solid var(--red);padding:12px 16px 14px;background:var(--redbg)}
+.rec h3{margin:0 0 6px;font-size:15px;color:var(--red)}
+.rec ul{margin:0;padding-left:18px}
+.rec li{margin:6px 0;font-size:15px}
+.rec li b{color:var(--ink)}
+.rec .tip{margin:8px 0 0;font-size:13px;color:var(--mute)}
+.shop{background:var(--tint);border-top:2px solid var(--lake);padding:12px 16px 14px}
+.shop h3{margin:0 0 6px;font-size:15px;color:var(--lake)}
+.shop ul{margin:0;padding-left:18px}.shop li{margin:6px 0;font-size:15px}
+</style>
+<main class="wrap">
+  <div class="legend"><span><i class="dot"></i>紅色＝自理餐與推薦</span><span>藍色＝購物推薦</span></div>
+  <div id="days"></div>
+</main>
+
+<style>
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.box h2{font-size:20px;margin-bottom:8px}
+.box ul{margin:0;padding-left:18px}.box li{margin:6px 0}
+.bud{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:15px}
+.bud .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bud .t{border-top:1px solid var(--line);padding-top:6px;font-weight:700}
+.note{font-size:12px;color:var(--mute);margin-top:8px}
+footer{font-size:12px;color:var(--mute);text-align:center;padding:16px 16px 40px}
+</style>
+<div class="wrap">
+  <section class="box" id="budget">
+    <h2>自理花費粗估（每人）</h2>
+    <div class="bud">
+      <span>5 餐自理（坐下來吃約 €20–35／餐）</span><span class="n">€100–175</span>
+      <span>司機、領隊小費 €12 × 10天</span><span class="n">€120</span>
+      <span>咖啡、甜點、零食</span><span class="n">€30–50</span>
+      <span class="t">合計（不含購物）</span><span class="n t">€250–345</span>
+    </div>
+    <p class="note">餐費是一般觀光區的估算，實際依店家和點餐而定。</p>
+  </section>
+
+  <section class="box" id="tax">
+    <h2>退稅重點</h2>
+    <ul>
+      <li>奧地利：<b>同一張收據滿 €75.01</b> 才能退稅。同店同天分開結帳的兩張小額收據不能合併。</li>
+      <li>結帳時出示護照，請店家開 Tax Free 單。</li>
+      <li>商品保持全新、不拆封、留吊牌，跟收據一起放在託運行李最上層，方便海關抽查。</li>
+      <li>D9 在維也納機場用數位驗證（DEV）蓋章，數位退稅單會自動扣 €4 手續費。</li>
+      <li>捷克買的東西也可以在維也納機場一起驗證；捷克的退稅門檻請在店家結帳時確認。</li>
+      <li>實拿約為售價的一成多，依退稅公司手續費而定。</li>
+    </ul>
+  </section>
+
+  <section class="box">
+    <h2>冬天出團提醒</h2>
+    <ul>
+      <li>一月底的奧地利山區和湖區常在零度以下：帶防滑鞋、手套、毛帽、暖暖包。</li>
+      <li>哈爾斯塔特冬天不少餐廳會休息或縮短營業時間，到了先問領隊哪幾家有開。</li>
+      <li>國王湖遊船如果停駛，每人退 €15。</li>
+      <li>小費建議帶小額歐元現金，捷克的店也大多收歐元，但找零常是克朗，刷卡最方便。</li>
+    </ul>
+  </section>
+</div>
+</div>
+
+<style>
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:18px 0 4px}
+.ph h2{font-size:24px}
+.prog{font-size:14px;color:var(--mute);white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--lake);width:0;transition:width .3s}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:12px 0;overflow:hidden}
+.grp h3{margin:0;padding:12px 16px 6px;font-size:16px;color:var(--lake)}
+.it{display:flex;gap:12px;align-items:flex-start;padding:10px 16px;border-top:1px solid var(--line);cursor:pointer;min-height:44px}
+.it input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--lake)}
+.it .tx{flex:1}
+.it .sub{display:block;font-size:13px;color:var(--mute)}
+.it.done .nm{text-decoration:line-through;color:var(--mute)}
+.pic{flex:none;width:72px;height:72px;border-radius:14px;background:light-dark(#eef4f6,#e3edf0);display:grid;place-items:center}
+.pic svg{width:60px;height:60px}
+#giftList .it{align-items:center}
+.tag{display:inline-block;font-size:12px;padding:0 7px;border-radius:9px;background:var(--tint);color:var(--lake);margin-left:4px;white-space:nowrap}
+.tag.r{background:var(--redbg);color:var(--red)}
+.add{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.add input{min-width:150px}
+.add input{flex:1;font:16px "Noto Sans TC",sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--lake);background:var(--lake);color:var(--bg);font:500 15px "Noto Sans TC",sans-serif;cursor:pointer}
+.btn.o{background:transparent;color:var(--lake)}
+.del{border:0;background:none;color:var(--mute);font-size:20px;min-width:44px;min-height:44px;margin:-10px -12px -10px 0;cursor:pointer}
+.outfit{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--lake);border-radius:16px;padding:4px 16px 12px;margin:12px 0}
+.outfit summary{cursor:pointer;font-weight:700;font-size:17px;color:var(--lake);padding:10px 0;min-height:44px}
+.outfit h4{margin:12px 0 4px;font-size:15px}
+.outfit ul{margin:0;padding-left:18px;font-size:15px}.outfit li{margin:5px 0}
+.oi{margin:4px 0 10px;font-size:15px}
+.layers{display:grid;gap:6px}
+.layers div{display:flex;gap:10px;font-size:15px;align-items:baseline}
+.layers span{flex:none;width:3em;font-size:13px;font-weight:700;color:var(--bg);background:var(--lake);border-radius:8px;text-align:center;padding:2px 0}
+.price{display:block;font-size:14px;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums}
+.sum{position:sticky;top:0;z-index:4;background:var(--lake);color:var(--bg);border-radius:12px;padding:10px 14px;margin:10px 0 4px;font-size:15px}
+.sum b{font-size:18px;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.two .it{padding:10px 12px;gap:8px;font-size:15px}
+.two .it:nth-child(odd){border-right:1px solid var(--line)}
+.two .it .sub{font-size:12px}
+.two .it input{width:20px;height:20px}
+.tag.p1{background:light-dark(#e3f3ea,#163a2a);color:light-dark(#2e7d5b,#7fd3a7)}
+.tag.p2{background:light-dark(#e6eef8,#1c2c42);color:light-dark(#3a5f8f,#9dbbe6)}
+.tag.p3{background:linear-gradient(135deg,#f6e27a,#d4a72c 55%,#f3d36b);color:#5a3e00;font-weight:700;box-shadow:inset 0 0 0 1px #c8961e}
+.note .tag{margin:0 4px 0 0}
+.gph{position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 0;margin-top:10px;align-items:center}
+.gsum{display:flex;flex-direction:row;align-items:baseline;justify-content:center;gap:8px;text-align:left;background:var(--lake);color:var(--bg);border-radius:14px;padding:6px 16px;line-height:1.25;min-width:210px}
+.gsum b{font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gsum small{font-size:12px;opacity:.85;white-space:nowrap}
+.warn{background:var(--redbg);border:1px solid var(--red);border-radius:14px;padding:12px 16px;margin:12px 0;font-size:15px}
+.warn b{color:var(--red)}
+</style>
+<div class="pane wrap" id="p-pack" hidden>
+  <div class="ph"><h2>行李清單</h2><span class="prog" id="packProg"></span></div>
+  <div class="bar"><i id="packBar"></i></div>
+  <form class="add" id="addForm"><input id="addIn" placeholder="新增項目，例如：自拍棒" aria-label="新增項目"><button class="btn">加入</button><button class="btn o" id="reset" type="button">全部取消勾選</button></form>
+  <details class="outfit" open>
+    <summary>一月奧地利穿搭建議</summary>
+    <p class="oi">白天約 0°C，早晚零下，山區湖邊更冷；室內暖氣很強，所以要<b>洋蔥式穿法</b>，好穿好脫。</p>
+    <div class="layers">
+      <div><span>底層</span>發熱衣，怕冷再加發熱褲</div>
+      <div><span>中層</span>薄毛衣、刷毛或輕羽絨背心（進室內脫外套後還能見人）</div>
+      <div><span>外層</span>防風防潑水長版羽絨外套，最好有帽子</div>
+      <div><span>下身</span>內刷毛長褲或厚牛仔褲</div>
+      <div><span>鞋子</span>防水、鞋底有紋路的短靴（石板路結冰很滑）</div>
+      <div><span>配件</span>毛帽、圍巾、可滑手機手套、羊毛襪、暖暖包</div>
+    </div>
+    <h4>依行程調整</h4>
+    <ul>
+      <li><b>D3 國王湖、D4 哈爾斯塔特</b>：最冷的兩天，全副武裝，遊船上特別需要暖暖包。</li>
+      <li><b>D6 布拉格、D8 維也納</b>：市區走路多、常進出室內，外套內別穿太厚。</li>
+      <li><b>D8 逛 Outlet</b>：穿好脫的鞋和外套方便試穿，帶大包裝戰利品。</li>
+    </ul>
+    <p class="oi">拍照小技巧：選一樣亮色單品（紅、芥末黃、駝色），在雪景和灰天裡拍起來很亮眼。</p>
+  </details>
+  <div id="packList"></div>
+</div>
+
+<div class="pane wrap" id="p-gift" hidden>
+  <div class="ph gph"><h2>伴手禮</h2><span class="gsum" id="giftProg"></span></div>
+  <p class="note">勾選＝想買。價位：<span class="tag p1">$ 平價</span><span class="tag p2">$$ 中價</span><span class="tag p3">$$$ 高價</span></p>
+  <p class="note">台幣依「匯率換算」頁設定的歐元匯率計算（預設 1 歐元 ≈ 37 元）。</p>
+  <div id="giftList"></div>
+</div>
+
+<style>
+.cx{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0}
+.cur{display:flex;gap:6px;background:var(--tint);border-radius:999px;padding:4px;margin-bottom:14px}
+.cur button{flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:500 16px "Noto Sans TC",sans-serif;cursor:pointer}
+.cur button[aria-pressed=true]{background:var(--lake);color:var(--bg);font-weight:700}
+.fld{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:16px;padding:8px 14px;background:var(--bg)}
+.fld:focus-within{border-color:var(--lake)}
+.fld span{font-size:15px;color:var(--mute);flex:none;width:3.2em}
+.fld input{flex:1;border:0;background:transparent;color:var(--ink);font:700 clamp(28px,9vw,40px)/1.2 "Noto Sans TC",sans-serif;text-align:right;outline:none;width:100%;font-variant-numeric:tabular-nums}
+.eq{text-align:center;color:var(--mute);font-size:22px;margin:6px 0;line-height:1}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.quick button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px "Noto Sans TC",sans-serif;cursor:pointer}
+.ref{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:4px}
+.ref div{display:flex;justify-content:space-between;padding:9px 4px;border-top:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums}
+.ref div:nth-child(odd){padding-right:12px;border-right:1px solid var(--line)}.ref div:nth-child(even){padding-left:12px}
+.ref b{white-space:nowrap}
+.rates{display:grid;gap:8px;font-size:15px}
+.rates label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rates input{width:90px;font:16px "Noto Sans TC",sans-serif;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+</style>
+<div class="pane wrap" id="p-calc" hidden>
+  <div class="ph"><h2>匯率換算</h2></div>
+  <section class="cx">
+    <div class="cur" role="group" aria-label="幣別"><button data-c="EUR" aria-pressed="true">歐元 €</button><button data-c="CZK" aria-pressed="false">捷克克朗 Kč</button></div>
+    <label class="fld"><span id="fxLbl">歐元</span><input id="fxIn" inputmode="decimal" placeholder="0" aria-label="外幣金額"></label>
+    <div class="eq">⇅</div>
+    <label class="fld"><span>台幣</span><input id="twIn" inputmode="decimal" placeholder="0" aria-label="台幣金額"></label>
+    <div class="quick" id="quick"></div>
+  </section>
+  <section class="cx"><h3 style="margin:0 0 6px;font-size:16px;color:var(--lake)">速查表</h3><div class="ref" id="ref"></div></section>
+  <section class="cx"><h3 style="margin:0 0 8px;font-size:16px;color:var(--lake)">匯率設定</h3>
+    <div class="rates">
+      <label>1 歐元 = <input id="rEUR" inputmode="decimal"> 台幣</label>
+      <label>1 捷克克朗 = <input id="rCZK" inputmode="decimal"> 台幣</label>
+    </div>
+    <p class="note">預設：歐元 37（臺銀現金賣出約 36.6–36.8）、克朗 1.5（市場價約 1.53）。換匯後可改成你實際換到的匯率。</p>
+    <button class="btn o" id="rReset" type="button">恢復預設匯率</button>
+  </section>
+</div>
+<footer>行程資料取自易遊網頁面（團號 EEUP89270127A）。正確行程、航班時間以行前說明會資料為準；推薦店家的營業時間請出發前再確認。</footer>
+
+
+<style>
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;display:flex;gap:4px;padding:6px;border-radius:999px;background:#0e4a5c;box-shadow:0 8px 24px #0a36444d,0 2px 6px #0003}
+.dock button{width:56px;height:48px;border:0;border-radius:999px;background:transparent;color:#a9cbd5;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.dock button svg{width:24px;height:24px}
+.dock button[aria-selected=true]{background:#fff;color:#0e4a5c}
+.dock button:focus-visible{outline:2px solid #ff5a6e;outline-offset:2px}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+</style>
+<nav class="dock tabs" role="tablist" aria-label="分頁">
+  <button role="tab" data-p="home" aria-selected="true" aria-label="首頁" title="首頁"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
+  <button role="tab" data-p="trip" aria-selected="false" aria-label="行程" title="行程"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3M8 17h6"/></svg></button>
+  <button role="tab" data-p="pack" aria-selected="false" aria-label="行李清單" title="行李清單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3"/><path d="M8 7v13M16 7v13"/></svg></button>
+  <button role="tab" data-p="gift" aria-selected="false" aria-label="伴手禮" title="伴手禮"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v8h14v-8M12 9v12"/><path d="M12 9c-2-4-6-4-6-1.5S10 9 12 9zM12 9c2-4 6-4 6-1.5S14 9 12 9z"/></svg></button>
+  <button role="tab" data-p="calc" aria-selected="false" aria-label="匯率換算" title="匯率換算"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></button>
+</nav>
+<script>
+{
+const D=[
+{d:1,date:"1/27（三）",t:"出發",r:"晚上在桃園機場第一航廈集合，搭華航 CI063（22:50）夜班機飛維也納",
+ go:{h:"台北車站搭機捷出發",li:[
+ "<b>最晚 19:00 搭上機捷直達車</b>（紫色車）：台北車站 A1 → 機場第一航廈 A12 約 35 分鐘，19:35 左右到。",
+ "<b>建議 18:30 前到台北車站 A1</b>：從台鐵／捷運走到 A1 機捷站約 10 分鐘，直達車約 15 分鐘一班，多留一班的緩衝。",
+ "集合時間以 <b>19:50（起飛前 3 小時）</b>估算。旅行社通知的集合時間如果不同，就把搭車時間往前推約 50 分鐘。",
+ "票價單程 NT$160，可直接刷悠遊卡或一卡通。"],
+ tip:"華航維也納航線在第一航廈，坐到 A12 下車，不要坐到 A13 第二航廈。團體機票通常由領隊統一報到，A1 市區預辦登機能不能用請先問旅行社。"},m:[["早","—"],["午","—"],["晚","機上"]],h:"機上"},
+{d:2,date:"1/28（四）",t:"維也納 → 梅爾克 → 林茨",r:"06:30 抵達維也納。百水公寓、貝維德雷宮 → 瓦豪河谷梅爾克小鎮 → 林茨",m:[["早","機上"],["午","炸豬排風味餐"],["晚","中式自助餐"]],h:"林茨 ARCOTEL Nike／Hotel Donauwelle／Harry's Home 或同級"},
+{d:3,date:"1/29（五）",t:"國王湖 → 薩爾茲堡",r:"國王湖遊船 → 薩爾茲堡市區（下車參觀）→ 回林茨",m:[["早","飯店"],["午","自理",1],["晚","中式六菜一湯"]],h:"林茨（同前晚）",
+ rec:{h:"午餐自理推薦（國王湖或薩爾茲堡，看領隊安排在哪裡用餐）",li:[
+ "<b>Bärenwirt</b>：薩爾茲堡在地老餐館，招牌是烤雞和炸豬排，份量大。",
+ "<b>Balkan Grill Walter</b>：舊城巷子裡的 Bosna 辣味熱狗麵包，便宜又快，適合時間緊的時候。",
+ "<b>Café Tomaselli</b>：老字號咖啡館，點杯咖啡配蘋果卷。",
+ "國王湖岸邊和聖巴爾多祿茂教堂旁有餐廳和小吃，冬天營業時間比較短。"],
+ tip:"伴手禮：Getreidegasse 糧食胡同可以順路逛。莫札特巧克力球要找 Fürst 的原創版（藍銀包裝），超市賣的 Mirabell 版比較便宜。"}},
+{d:4,date:"1/30（六）",t:"哈爾斯塔特 → 百威小鎮",r:"哈爾斯塔特半日遊（下車參觀）→ 捷克百威小鎮",m:[["早","飯店"],["午","自理",1],["晚","中式六菜一湯"]],h:"百威 Clarion Congress／Grand Hotel Zvon／Hotel Dvořák 或同級",
+ rec:{h:"午餐自理推薦（哈爾斯塔特）",li:[
+ "<b>Seeauer（Heritage Hotel）</b>：湖邊飯店餐廳。冬季平日只開晚餐，但這天是週六，中午有營業。",
+ "<b>Seehotel Grüner Baum</b>：面對市集廣場，裡面的 Kaiserstüberl 是冬天很受歡迎的溫暖角落。",
+ "必點：湖裡的白鮭魚（Reinanke），烤或煎都好吃。"],
+ tip:"小鎮很小、冬天人少店也少，抵達後先跟領隊確認哪幾家有開。伴手禮可以買哈爾斯塔特的鹽。"}},
+{d:5,date:"1/31（日）",t:"庫倫洛夫 → 布拉格",r:"百威 → 庫倫洛夫童話小鎮（下車參觀）→ 布拉格",m:[["早","飯店"],["午","古城豬腳風味餐"],["晚","中式六菜一湯"]],h:"布拉格 Iris Hotel Eden／Clarion Congress／Hotel Duo 等或同級"},
+{d:6,date:"2/1（一）",t:"布拉格一日",r:"古堡區、舊城區、查理大橋、天文鐘、火藥塔、伏爾他瓦河遊船",m:[["早","飯店"],["午","中式六菜一湯"],["晚","自理",1]],h:"布拉格（同前晚）",
+ rec:{h:"晚餐自理推薦（布拉格）",li:[
+ "<b>Lokál Dlouhá</b>：舊城區人氣酒館，生啤酒直送新鮮，捷克家常菜整齊不貴。",
+ "<b>U Fleků</b>：數百年歷史的自釀啤酒屋，黑啤酒有名，氣氛熱鬧。",
+ "<b>Kantýna</b>：肉舖兼餐廳，點牛排、豬排很實在。",
+ "捷克必吃：燉牛肉佐奶油醬（Svíčková）、匈牙利燉牛肉、烤豬肉配饅頭片和酸菜。"],
+ tip:"街頭的煙囪捲（Trdelník）是觀光小吃，不是傳統點心，嚐鮮就好。"},
+ shop:{h:"布拉格購物",li:["波希米亞水晶、玻璃（Moser 是高價老牌）。","Botanicus 天然保養品、Manufaktura 木製玩具和手工皂。","超市（Albert、Billa）買 Studentská 巧克力、溫泉威化餅當伴手禮，便宜好帶。"]}},
+{d:7,date:"2/2（二）",t:"布爾諾 → 維也納",r:"布拉格 → 布爾諾（下車參觀）→ 維也納",m:[["早","飯店"],["午","中式六菜一湯"],["晚","西式三道式"]],h:"維也納 Austria Trend／Leonardo／Rainers Hotel 或同級"},
+{d:8,date:"2/3（三）",t:"Outlet 購物 → 維也納市區",r:"Designer Outlet Parndorf 折扣購物村 → 霍夫堡、聖史蒂芬大教堂等市區觀光",m:[["早","飯店"],["午","自理",1],["晚","自理",1]],h:"維也納（同前晚）",
+ shop:{h:"Parndorf Outlet 購物",li:[
+ "最近有折扣活動的品牌：Polo Ralph Lauren、Porsche Design、ECCO、Crocs、Columbia、Jack Wolfskin、Pinko 等。",
+ "先下載 McArthurGlen 官方 App 看樓層圖和當期優惠，鎖定想逛的店，時間比較夠用。",
+ "記得同一家店一次結清滿 €75.01 才能退稅。"]},
+ rec:{h:"午、晚餐自理推薦",li:[
+ "<b>午餐</b>：在 Outlet 裡的餐飲區解決最省時間，不要為了吃飯少逛一家店。",
+ "<b>Figlmüller</b>：比臉還大的維也納炸豬排，熱門到最好先訂位。",
+ "<b>Plachutta</b>：維也納清燉牛肉（Tafelspitz），湯和骨髓都好吃。",
+ "<b>Café Central／Demel／Café Sacher</b>：老咖啡館，吃沙河蛋糕配咖啡。",
+ "<b>Zum Schwarzen Kameel</b>：小份開放式三明治，想吃輕一點的好選擇。"],
+ tip:"市區購物：Graben、Kärntner Straße 一帶。Manner 威化餅專賣店就在聖史蒂芬大教堂旁；Julius Meinl 咖啡在 Graben。藥妝（Bipa、dm）和超市（Billa、Spar）可以掃便宜伴手禮。"}},
+{d:9,date:"2/4（四）",t:"退稅 → 返台",r:"維也納機場辦退稅、出境，搭華航 CI064（11:35）返台",m:[["早","飯店"],["午","機上"],["晚","機上"]],h:"機上",
+ shop:{h:"機場退稅",li:["提早到機場，先辦數位驗證（DEV）再託運行李。","要退稅的商品和收據放手邊或託運行李最上層。"]}},
+{d:10,date:"2/5（五）",t:"抵達台灣",r:"05:30 抵達桃園機場",m:[["早","機上"],["午","—"],["晚","—"]],h:"溫暖的家"}
+];
+const esc=s=>String(s);
+document.getElementById("nav").innerHTML=D.map(x=>`<a href="#d${x.d}" class="${x.rec||x.shop?'has':''}">D${x.d}<small>${x.date.split("（")[0]}</small></a>`).join("");
+const card=x=>`<article class="day" id="d${x.d}">
+<div class="dh"><span class="dn">${x.d}</span><div><h2>${x.t}</h2><div class="dt">${x.date}</div></div></div>
+<div class="route">${x.r}</div>
+<div class="meals">${x.m.map(([k,v,s])=>`<div class="meal${s?' self':''}"><span>${k}</span>${v}</div>`).join("")}</div>
+<div class="hotel">住：${x.h}</div>
+${x.rec?`<div class="rec"><h3>${x.rec.h}</h3><ul>${x.rec.li.map(l=>`<li>${l}</li>`).join("")}</ul>${x.rec.tip?`<p class="tip">${x.rec.tip}</p>`:""}</div>`:""}
+${x.go?`<div class="shop"><h3>${x.go.h}</h3><ul>${x.go.li.map(l=>`<li>${l}</li>`).join("")}</ul><p class="tip" style="margin:8px 0 0;font-size:13px;color:var(--mute)">${x.go.tip}</p></div>`:""}
+${x.shop?`<div class="shop"><h3>${x.shop.h}</h3><ul>${x.shop.li.map(l=>`<li>${l}</li>`).join("")}</ul></div>`:""}
+</article>`;
+document.getElementById("days").innerHTML=D.map(card).join("");
+const links=[...document.querySelectorAll(".nav a")];
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));const a=links.find(a=>a.classList.contains("on"));if(a)a.parentElement.scrollTo({left:a.offsetLeft-16,behavior:"smooth"})}},{rootMargin:"-30% 0px -60% 0px"});
+document.querySelectorAll(".day").forEach(d=>io.observe(d));
+
+const store={get(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const H=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* 分頁 */
+const tabs=[...document.querySelectorAll(".tabs button")];
+const show=p=>{if(!["home","trip","pack","gift","calc"].includes(p))p="home";tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.p===p));for(const id of ["home","trip","pack","gift","calc"])document.getElementById("p-"+id).hidden=id!==p;store.set("tab",p);if(p==="home"&&typeof renderHome==="function")renderHome();if(p==="gift"&&typeof renderGift==="function")renderGift()};
+tabs.forEach(b=>b.addEventListener("click",()=>{show(b.dataset.p);window.scrollTo({top:0})}));
+const jump=(p,id)=>{show(p);const el=document.getElementById(id);if(el)el.scrollIntoView({block:"start"})};
+
+/* 行李清單 */
+const PACK=[
+["證件與錢",[["p1","護照","效期要超過半年"],["p2","護照影本、2 吋照片","遺失補辦用，跟正本分開放"],["p3","信用卡 2 張","不同發卡組織，一張放備用"],["p4","歐元現金","小費約 €120，加上零用"],["p5","旅平險、旅遊不便險保單"],["p6","行程確認單、飯店清單"]]],
+["保暖衣物",[["c1","發熱衣、發熱褲","洋蔥式穿法的底層"],["c2","毛衣或刷毛外套"],["c3","防風防水羽絨外套","最重要的一件"],["c4","保暖長褲"],["c5","毛帽、圍巾"],["c6","手套","選可以滑手機的"],["c7","厚襪子"],["c8","防滑防水短靴","湖區、石板路會結冰"],["c9","睡衣、換洗衣物"],["c10","室內拖鞋","歐洲飯店多半不提供"]]],
+["盥洗保養",[["s1","牙刷、牙膏","歐洲飯店多半不提供"],["s2","洗髮精、沐浴乳（小瓶）"],["s3","保濕乳液、護唇膏、護手霜","冬天歐洲非常乾"],["s4","面膜"],["s5","隱形眼鏡用品"]]],
+["電器",[["e1","萬用轉接頭","奧捷用雙圓柱插頭，220–230V"],["e2","行動電源","只能放隨身行李"],["e3","手機充電線、充電頭"],["e4","eSIM 或網卡"],["e5","導覽耳機","團體發的，回國要交還"]]],
+["藥品",[["m1","個人常備藥"],["m2","感冒藥、腸胃藥、止痛藥"],["m3","暖暖包","貼式＋手握式"]]],
+["其他",[["o1","保溫瓶","很多歐洲飯店沒有熱水壺"],["o2","折疊傘"],["o3","環保購物袋","歐洲超市袋子要錢"],["o4","可折疊旅行袋","回程裝伴手禮"],["o5","文件夾","收退稅單和收據"],["o6","小背包或斜背包","市區防扒手"],["o7","泡麵、筷子","想家時用（選帶）"]]]
+];
+let custom=store.get("packCustom",[]);
+let packed=store.get("packed",{});
+const renderPack=()=>{
+  const groups=PACK.concat(custom.length?[["自己加的",custom.map(c=>[c.id,c.n,"",1])]]:[]);
+  let all=0,done=0;
+  document.getElementById("packList").innerHTML=groups.map(([g,items])=>`<section class="grp"><h3>${H(g)}</h3><div class="two">${items.map(([id,n,s,mine])=>{all++;const ok=!!packed[id];if(ok)done++;return `<label class="it${ok?' done':''}"><input type="checkbox" data-id="${H(id)}"${ok?' checked':''}><span class="tx"><span class="nm">${H(n)}</span>${s?`<span class="sub">${H(s)}</span>`:""}</span>${mine?`<button type="button" class="del" data-del="${H(id)}" aria-label="刪除 ${H(n)}">×</button>`:""}</label>`}).join("")}</div></section>`).join("");
+  document.getElementById("packProg").textContent=`${done} / ${all} 已打包`;
+  document.getElementById("packBar").style.width=(all?done/all*100:0)+"%";
+};
+document.getElementById("packList").addEventListener("change",e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)packed[id]=1;else delete packed[id];store.set("packed",packed);renderPack()});
+document.getElementById("packList").addEventListener("click",e=>{const id=e.target.dataset&&e.target.dataset.del;if(!id)return;e.preventDefault();custom=custom.filter(c=>c.id!==id);delete packed[id];store.set("packCustom",custom);store.set("packed",packed);renderPack()});
+document.getElementById("addForm").addEventListener("submit",e=>{e.preventDefault();const inp=document.getElementById("addIn");const n=inp.value.trim();if(!n)return;custom.push({id:"u"+Date.now(),n});store.set("packCustom",custom);inp.value="";renderPack()});
+const rs=document.getElementById("reset");let armed=false;
+rs.addEventListener("click",()=>{if(!armed){armed=true;rs.textContent="再按一次確認";setTimeout(()=>{armed=false;rs.textContent="全部取消勾選"},3000);return}armed=false;rs.textContent="全部取消勾選";packed={};store.set("packed",packed);renderPack()});
+renderPack();
+
+/* 伴手禮 */
+const GIFT=[
+["奧地利",[
+["g1","Manner 威化餅","$","維也納聖史蒂芬大教堂旁專賣店、各大超市","粉紅包裝，好分送同事"],
+["g2","莫札特巧克力球","$–$$","Fürst（薩爾茲堡原創，較貴）、超市的 Mirabell 版","D3 在薩爾茲堡可以買原創版"],
+["g3","Julius Meinl 咖啡","$$","維也納 Graben 旗艦店、超市","紅色小男孩 logo"],
+["g4","沙河蛋糕（木盒裝）","$$","維也納 Café Sacher","保存期限看包裝，回國後盡快吃"],
+["g5","Demel 糖果、貓舌巧克力","$$","維也納 Demel","鐵盒很漂亮"],
+["g6","哈爾斯塔特的鹽","$","哈爾斯塔特小鎮商店","有香草、辣味等口味，輕巧好帶"],
+["g7","施華洛世奇水晶","$$–$$$","維也納市區、Parndorf Outlet","Outlet 有折扣"],
+["g8","藥妝：Balea、Kneipp 泡澡鹽","$","Bipa、dm 藥妝店","便宜、選擇多"],
+["g9","南瓜籽油","$$","超市、市區食品店","液體，要放託運"],
+["g18","莫札特紅茶（Demmers Teehaus）","$","維也納 Demmers Teehaus 門市","莫札特肖像鐵罐很漂亮；都是調味茶（香草、柳橙、巧克力），可先買一罐試喝"]]],
+["捷克",[
+["g10","波希米亞水晶玻璃","$$–$$$","布拉格（Moser 是高價老牌）","易碎，請店家加強包裝並隨身帶"],
+["g11","Botanicus 天然保養品","$$","布拉格舊城區門市","玫瑰系列很受歡迎"],
+["g12","Manufaktura 溫泉保養、啤酒洗髮精","$$","布拉格各分店","包裝很適合送禮"],
+["g13","溫泉威化餅（Kolonáda）","$","超市 Albert、Billa","圓形大片，便宜好分"],
+["g14","Studentská 巧克力","$","超市","捷克國民巧克力，有堅果果乾"],
+["g15","Becherovka 草藥酒","$$","超市、免稅店","算在 1 公升酒類免稅額內"],
+["g16","木偶、木製玩具、小鼴鼠周邊","$–$$","布拉格舊城區","小鼴鼠是捷克經典卡通"],
+["g17","Koh-i-noor 色鉛筆、文具","$","布拉格文具店","捷克老牌，送小朋友"]]]
+];
+const ART={
+g1:'<rect x="10" y="16" width="44" height="34" rx="4" fill="#f4a6b8"/><rect x="10" y="16" width="44" height="8" rx="3" fill="#e57f98"/><g fill="#e9c48a" stroke="#c89552" stroke-width="1"><rect x="18" y="30" width="28" height="5" rx="1"/><rect x="18" y="35" width="28" height="5" rx="1"/><rect x="18" y="40" width="28" height="5" rx="1"/></g>',
+g2:'<ellipse cx="32" cy="52" rx="24" ry="4" fill="#0003"/><circle cx="20" cy="38" r="11" fill="#c9cfd6"/><circle cx="44" cy="38" r="11" fill="#c9cfd6"/><circle cx="32" cy="26" r="11" fill="#d23a3a"/><path d="M26 20q6-4 12 0" stroke="#fff8" stroke-width="2" fill="none"/><path d="M14 33q5-4 10 0M38 33q5-4 10 0" stroke="#fff9" stroke-width="2" fill="none"/>',
+g3:'<path d="M18 14h28l4 40H14z" fill="#8a5a3b"/><rect x="18" y="10" width="28" height="7" rx="2" fill="#6b4329"/><ellipse cx="32" cy="36" rx="8" ry="11" fill="#3b2416"/><path d="M32 26q-4 10 0 20" stroke="#8a5a3b" stroke-width="2" fill="none"/>',
+g4:'<rect x="8" y="40" width="48" height="14" rx="2" fill="#b98552"/><path d="M8 46h48" stroke="#8f6237"/><path d="M14 40l14-20 22 8v12z" fill="#3d2014"/><path d="M14 40l14-20 22 8" fill="none" stroke="#5a3020" stroke-width="3"/><path d="M18 36l10-12 16 6" stroke="#e7a63a" stroke-width="2" fill="none"/><circle cx="40" cy="24" r="3" fill="#fff"/>',
+g5:'<ellipse cx="32" cy="46" rx="22" ry="8" fill="#7a8fa0"/><rect x="10" y="30" width="44" height="16" fill="#9fb3c3"/><ellipse cx="32" cy="30" rx="22" ry="8" fill="#c7d6e0"/><circle cx="25" cy="29" r="4" fill="#e85f7a"/><circle cx="35" cy="28" r="4" fill="#f2c14e"/><circle cx="31" cy="33" r="3" fill="#7fc4a6"/>',
+g6:'<rect x="18" y="10" width="28" height="8" rx="2" fill="#7a5a3a"/><rect x="16" y="18" width="32" height="38" rx="5" fill="#e6f0f4" stroke="#9db7c2" stroke-width="2"/><path d="M20 40l7-9 5 6 4-5 8 8v8H20z" fill="#0e4a5c"/><g fill="#fff"><circle cx="24" cy="26" r="1.6"/><circle cx="31" cy="24" r="1.6"/><circle cx="38" cy="27" r="1.6"/><circle cx="28" cy="30" r="1.4"/></g>',
+g7:'<path d="M32 8l18 16-18 32-18-32z" fill="#a8dff0"/><path d="M14 24h36L32 56z" fill="#6cc2dd"/><path d="M14 24l9-9h18l9 9" fill="#d4f1fa"/><path d="M23 24l9 32 9-32M23 15l9 9 9-9" stroke="#fff" stroke-width="1.2" fill="none"/>',
+g8:'<rect x="10" y="22" width="24" height="32" rx="5" fill="#b7d9c4"/><rect x="12" y="16" width="20" height="8" rx="2" fill="#5a9a77"/><g fill="#fff"><circle cx="18" cy="36" r="2"/><circle cx="25" cy="42" r="2"/><circle cx="20" cy="47" r="2"/></g><path d="M38 20h14l-2 34H40z" fill="#f2e2c8"/><rect x="41" y="12" width="8" height="8" rx="1" fill="#c79b5e"/>',
+g9:'<rect x="24" y="8" width="16" height="8" rx="2" fill="#2b2b2b"/><path d="M26 16h12v6l6 8v24a3 3 0 01-3 3H23a3 3 0 01-3-3V30l6-8z" fill="#1f3d22"/><rect x="22" y="34" width="20" height="14" rx="2" fill="#e8d9a8"/><ellipse cx="32" cy="41" rx="5" ry="3" fill="#4f7d3a" transform="rotate(-20 32 41)"/>',
+g10:'<path d="M20 10h24l-3 20a9 9 0 01-18 0z" fill="#b3203a"/><path d="M24 14l8 12 8-12M22 22h20" stroke="#ffd6dd" stroke-width="1.5" fill="none"/><rect x="30" y="38" width="4" height="12" fill="#e6c3c9"/><ellipse cx="32" cy="52" rx="12" ry="3" fill="#e6c3c9"/>',
+g11:'<rect x="34" y="22" width="16" height="32" rx="3" fill="#f3d3dc"/><rect x="38" y="14" width="8" height="8" rx="1" fill="#b46a80"/><circle cx="20" cy="26" r="9" fill="#d9466a"/><path d="M20 20q5 2 3 7q-5 2-6-3q1-4 3-4" fill="#b02a50"/><path d="M20 35v18" stroke="#4f8a4a" stroke-width="2.5"/><path d="M20 44q-8-2-9 4q7 1 9-4" fill="#5fa055"/>',
+g12:'<rect x="22" y="18" width="20" height="38" rx="6" fill="#d98b26"/><rect x="27" y="10" width="10" height="9" rx="2" fill="#5b3a12"/><rect x="24" y="30" width="16" height="14" rx="2" fill="#fff3d6"/><path d="M28 37h8" stroke="#d98b26" stroke-width="2"/><g fill="#fff"><circle cx="44" cy="16" r="4"/><circle cx="50" cy="22" r="3"/><circle cx="47" cy="10" r="2.5"/></g>',
+g13:'<circle cx="32" cy="32" r="24" fill="#e7c37f"/><circle cx="32" cy="32" r="24" fill="none" stroke="#c99c4f" stroke-width="3"/><g stroke="#c99c4f" stroke-width="1.2"><path d="M14 24h36M12 32h40M14 40h36M24 12v40M32 8v48M40 12v40"/></g><circle cx="32" cy="32" r="7" fill="#f1d9a6" stroke="#c99c4f"/>',
+g14:'<rect x="8" y="18" width="48" height="28" rx="3" fill="#5a2e1b"/><g fill="#3e1e11"><rect x="12" y="22" width="12" height="9" rx="1"/><rect x="26" y="22" width="12" height="9" rx="1"/><rect x="40" y="22" width="12" height="9" rx="1"/><rect x="12" y="33" width="12" height="9" rx="1"/><rect x="26" y="33" width="12" height="9" rx="1"/><rect x="40" y="33" width="12" height="9" rx="1"/></g><circle cx="18" cy="27" r="2" fill="#d4a85c"/><circle cx="46" cy="37" r="2" fill="#a8323c"/><circle cx="32" cy="38" r="2" fill="#d4a85c"/>',
+g15:'<rect x="27" y="6" width="10" height="10" rx="2" fill="#7a1820"/><path d="M27 16h10v4q12 2 12 12v20a4 4 0 01-4 4H19a4 4 0 01-4-4V32q0-10 12-12z" fill="#2f6b3c"/><rect x="19" y="34" width="26" height="14" rx="2" fill="#f2e6c9"/><path d="M24 41h16" stroke="#b8963e" stroke-width="2"/>',
+g16:'<path d="M14 6h36" stroke="#8a5a3b" stroke-width="3"/><path d="M20 6l6 16M44 6l-6 16M32 6v8" stroke="#999" stroke-width=".8"/><circle cx="32" cy="18" r="6" fill="#f0c9a0"/><path d="M26 14q6-8 12 0" fill="#c0392b"/><rect x="26" y="24" width="12" height="16" rx="2" fill="#2e6fb0"/><path d="M26 26l-6 10M38 26l6 10" stroke="#f0c9a0" stroke-width="3" stroke-linecap="round"/><path d="M29 40v12M35 40v12" stroke="#8a5a3b" stroke-width="3.5" stroke-linecap="round"/>',
+g18:'<rect x="16" y="18" width="32" height="38" rx="3" fill="#b5223a"/><rect x="14" y="12" width="36" height="9" rx="2" fill="#d9b44a"/><rect x="16" y="50" width="32" height="4" fill="#d9b44a"/><ellipse cx="32" cy="35" rx="9" ry="11" fill="#f3e6c8" stroke="#d9b44a" stroke-width="2"/><circle cx="32" cy="33" r="4" fill="#c9a27a"/><path d="M26 43q6-6 12 0" fill="#6b3b2a"/>',
+g17:'<g stroke-linecap="round" stroke-width="5"><path d="M14 52L22 14" stroke="#d63a3a"/><path d="M22 52L28 14" stroke="#f2a33a"/><path d="M30 52L32 14" stroke="#f2d63a"/><path d="M38 52L36 14" stroke="#4fae5a"/><path d="M46 52L42 14" stroke="#3a7ad6"/><path d="M52 50L48 14" stroke="#8a4fd6"/></g><rect x="10" y="44" width="46" height="12" rx="2" fill="#2b2b2b"/>'
+};
+const RATE=37;
+const PRICE={
+g1:[1.7,4,"超市單包 75g 約 €1.7，多入裝約 €3–4"],
+g2:[2,17,"Fürst 原創 1 顆約 €2；超市 Mirabell 一盒約 €4–6"],
+g3:[6,10,"一包 250g"],
+g4:[30,74,"機場：小方塊 3 入約 €30、8 片裝約 €74"],
+g5:[10,20,"一盒或一鐵罐"],
+g6:[5,10,"一小罐"],
+g7:[40,150,"小吊飾到項鍊"],
+g8:[1,5,"單品"],
+g9:[8,12,"一瓶 250ml"],
+g10:[15,100,"小杯到品牌酒杯；Moser 會更高"],
+g11:[10,30,"護手霜到禮盒"],
+g12:[8,25,"單品到禮盒"],
+g13:[1,2,"一包"],
+g14:[1.5,2.5,"一片"],
+g15:[10,18,"0.5 公升到 1 公升"],
+g16:[10,40,"小木偶、木製玩具"],
+g17:[5,15,"一盒色鉛筆"],
+g18:[8.5,12,"茶包 25 入約 €8.5；鐵罐 100g 約 €10 出頭"]
+};
+const nt=e=>Math.round(e*(store.get("rates",{}).EUR||RATE)/10)*10;
+const eur=e=>e%1?e.toFixed(1):String(e);
+const pr=id=>{const p=PRICE[id];return p?`€${eur(p[0])}–${eur(p[1])}｜NT$${nt(p[0]).toLocaleString()}–${nt(p[1]).toLocaleString()}`:""};
+let want=store.get("want",{});
+const renderGift=()=>{
+  let n=0;
+  document.getElementById("giftList").innerHTML=GIFT.map(([c,items])=>`<section class="grp"><h3>${c}</h3>${items.map(([id,nm,p,w,s])=>{const ok=!!want[id];if(ok)n++;return `<label class="it" id="gi-${id}"><input type="checkbox" data-g="${id}"${ok?' checked':''}><span class="pic" aria-hidden="true"><svg viewBox="0 0 64 64">${ART[id]||""}</svg></span><span class="tx"><span class="nm">${nm}</span><span class="tag p${Math.max(...p.split("–").map(x=>x.length))}">${p}</span><span class="price">${pr(id)}</span>${PRICE[id]?`<span class="sub">${PRICE[id][2]}</span>`:""}<span class="sub">哪裡買：${w}</span><span class="sub">${s}</span></span></label>`}).join("")}</section>`).join("");
+  let lo=0,hi=0;for(const id in want)if(PRICE[id]){lo+=PRICE[id][0];hi+=PRICE[id][1]}
+  document.getElementById("giftProg").innerHTML=n?`<small>約</small><b>€${Math.round(lo)}–${Math.round(hi)}</b><small>NT$${nt(lo).toLocaleString()}–${nt(hi).toLocaleString()}</small>`:`<small>勾選後自動算總額</small>`;
+};
+document.getElementById("giftList").addEventListener("change",e=>{const id=e.target.dataset.g;if(!id)return;if(e.target.checked)want[id]=1;else delete want[id];store.set("want",want);renderGift()});
+renderGift();
+
+/* 首頁 */
+const GN={};GIFT.forEach(([,items])=>items.forEach(([id,nm])=>GN[id]=nm));
+const HOME={
+1:{g:[],s:["桃園機場免稅店（最後補買用品）"]},
+2:{g:["g1","g2","g8"],s:["抵達林茨後，飯店附近超市（Billa、Spar）先買 Manner、莫札特巧克力球"]},
+3:{g:["g2"],s:["薩爾茲堡 Getreidegasse 糧食胡同","Café Fürst（原創莫札特巧克力球）"]},
+4:{g:["g6","g13","g14"],s:["哈爾斯塔特小鎮商店（鹽）","晚上在百威：Albert 超市買威化餅、巧克力"]},
+5:{g:["g16"],s:["庫倫洛夫舊城小店：木偶、木製玩具"]},
+6:{g:["g10","g11","g12","g13","g14","g15","g16","g17"],s:["Moser 等波希米亞水晶店","Botanicus、Manufaktura","Albert、Billa 超市（零食、草藥酒）"]},
+7:{g:["g1","g8"],s:["維也納飯店附近超市、Bipa／dm 藥妝"]},
+8:{g:["g7","g1","g3","g4","g5","g18","g8","g9"],s:["Designer Outlet Parndorf","Graben、Kärntner Straße 購物街","Manner 專賣店（聖史蒂芬大教堂旁）","Julius Meinl（Graben）","Demmers Teehaus（莫札特紅茶）","Café Sacher、Demel"]},
+9:{g:["g15","g1","g2"],s:["維也納機場免稅店（補買巧克力、酒）","先辦退稅數位驗證再購物"]},
+10:{g:[],s:[]}
+};
+const ymd=(y,m,d)=>new Date(y,m-1,d);
+const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const start=ymd(2027,1,27),diff=Math.round((start-t0)/864e5),todayD=diff<=0&&diff>-10?1-diff:0;
+let cur=todayD||(diff>0?1:10);
+document.getElementById("hcount").innerHTML=diff>0?`還有 <b>${diff}</b> 天出發`:todayD?`旅程第 <b>${todayD}</b> 天`:"旅程結束，歡迎回家";
+const CITY={1:[["桃園","Taoyuan"]],2:[["維也納","Vienna"],["林茨","Linz"]],3:[["國王湖","Schönau am Königssee"],["薩爾茲堡","Salzburg"]],4:[["哈爾斯塔特","Hallstatt"],["百威小鎮","České Budějovice"]],5:[["庫倫洛夫","Český Krumlov"],["布拉格","Prague"]],6:[["布拉格","Prague"]],7:[["布爾諾","Brno"],["維也納","Vienna"]],8:[["Parndorf Outlet","Parndorf"],["維也納","Vienna"]],9:[["維也納","Vienna"]],10:[["桃園","Taoyuan"]]};
+const DP={2:["vie","melk","linz"],3:["kon","sal"],4:["hal","bud"],5:["kru","pra"],6:["pra"],7:["brno","vie"],8:["out","vie"],9:["vie"]};
+function lightMap(d){
+  const on=DP[d]||[],svg=document.querySelector(".map");if(!svg)return;
+  const rings=svg.querySelector("#rings");rings.innerHTML="";
+  svg.querySelectorAll("circle[data-k]").forEach(c=>{const k=c.dataset.k,hit=on.includes(k);
+    c.setAttribute("r",hit?7:4);c.setAttribute("fill",hit?"#ff5a6e":"#fff");c.style.opacity=on.length&&!hit?.5:1;
+    if(hit){const r=document.createElementNS("http://www.w3.org/2000/svg","circle");r.setAttribute("cx",c.getAttribute("cx"));r.setAttribute("cy",c.getAttribute("cy"));r.setAttribute("r",7);r.setAttribute("class","ring");rings.appendChild(r)}});
+  svg.querySelectorAll("text[data-t]").forEach(t=>{const hit=on.includes(t.dataset.t);t.setAttribute("font-weight",hit?"700":"400");t.setAttribute("font-size",hit?"14":"12");t.style.opacity=on.length&&!hit?.6:1});
+}
+function renderHome(){
+  lightMap(cur);
+  const x=D.find(v=>v.d===cur),h=HOME[cur]||{g:[],s:[]};
+  const cities=CITY[cur]||[];
+  const pick="";
+  const label=cur===todayD?"今天的行程":diff>0&&cur===1?"出發日（還沒到旅程，先預覽第 1 天）":"預覽其他天";
+  const extra=`${h.g.length?`<div class="row"><em>伴手禮</em><div class="chips">${h.g.map(id=>`<button class="chip${want[id]?' on':''}" data-gift="${id}"><svg viewBox="0 0 64 64" aria-hidden="true">${ART[id]}</svg>${GN[id]}</button>`).join("")}</div></div>`:""}${h.s.length?`<div class="row"><em>購物</em><ul class="shopl">${h.s.map(s=>`<li>${s}</li>`).join("")}</ul></div>`:""}`;
+  document.getElementById("homeList").innerHTML=`${pick}<p class="lbl">${label}${cur!==todayD&&todayD?` · <button class="back" data-pick="${todayD}">回到今天</button>`:""}</p>`+
+    card(x).replace(` id="d${x.d}"`,"").replace(/<\/article>$/,extra+"</article>")+
+    `<div class="pn">${cur>1?`<button class="btn o" data-pick="${cur-1}">‹ 前一天</button>`:"<span></span>"}${cur<10?`<button class="btn o" data-pick="${cur+1}">下一天 ›</button>`:""}</div>`;
+}
+document.getElementById("homeList").addEventListener("click",e=>{const g=e.target.closest("[data-gift]");if(g)return jump("gift","gi-"+g.dataset.gift);const p=e.target.closest("[data-pick]");if(p){cur=+p.dataset.pick;renderHome()}});
+
+/* 匯率換算 */
+const DEF={EUR:37,CZK:1.5};
+let rates=Object.assign({},DEF,store.get("rates",{})),ccy=store.get("ccy","EUR");
+const fxIn=document.getElementById("fxIn"),twIn=document.getElementById("twIn");
+const num=v=>{const n=parseFloat(String(v).replace(/,/g,""));return isFinite(n)?n:NaN};
+const f0=n=>Math.round(n).toLocaleString(),f2=n=>(Math.round(n*100)/100).toLocaleString();
+const QUICK={EUR:[1,5,10,20,50,100],CZK:[50,100,200,500,1000,2000]},REF={EUR:[1,2,5,10,20,30,50,75,100,200],CZK:[10,50,100,200,300,500,1000,2000,3000,5000]};
+const sym=c=>c==="EUR"?"€":"Kč";
+function renderCalc(){
+  document.querySelectorAll(".cur button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===ccy));
+  document.getElementById("fxLbl").textContent=ccy==="EUR"?"歐元":"克朗";
+  document.getElementById("quick").innerHTML=QUICK[ccy].map(v=>`<button data-q="${v}">${sym(ccy)} ${v.toLocaleString()}</button>`).join("");
+  document.getElementById("ref").innerHTML=REF[ccy].map(v=>`<div><span>${sym(ccy)} ${v.toLocaleString()}</span><b>NT$ ${f0(v*rates[ccy])}</b></div>`).join("");
+  document.getElementById("rEUR").value=rates.EUR;document.getElementById("rCZK").value=rates.CZK;
+  const v=num(fxIn.value);twIn.value=isNaN(v)?"":f0(v*rates[ccy]);
+}
+fxIn.addEventListener("input",()=>{const v=num(fxIn.value);twIn.value=isNaN(v)?"":f0(v*rates[ccy])});
+twIn.addEventListener("input",()=>{const v=num(twIn.value);fxIn.value=isNaN(v)?"":f2(v/rates[ccy])});
+document.querySelector(".cur").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;ccy=b.dataset.c;store.set("ccy",ccy);fxIn.value="";twIn.value="";renderCalc()});
+document.getElementById("quick").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;fxIn.value=b.dataset.q;twIn.value=f0(+b.dataset.q*rates[ccy])});
+for(const c of ["EUR","CZK"])document.getElementById("r"+c).addEventListener("change",e=>{const v=num(e.target.value);if(v>0){rates[c]=v;store.set("rates",rates)}renderCalc()});
+document.getElementById("rReset").addEventListener("click",()=>{rates=Object.assign({},DEF);store.set("rates",{});renderCalc()});
+renderCalc();
+show(store.get("tab","home"));
+const clk=()=>{try{document.getElementById("hclk").textContent=new Intl.DateTimeFormat("zh-TW",{timeZone:"Europe/Vienna",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date())}catch(e){}};
+clk();const tick=setInterval(clk,30000);
+}
+</script>
+</body>
+</html>
